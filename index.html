@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="description" content="The literary home of Rohan Pratihast — poems, books and reflections.">
 <meta name="theme-color" content="#f8f1e9"><title>Rohan Pratihast | Poet · Author · Teacher</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="features.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head><body>
@@ -14,8 +15,16 @@
 <div class="hero-copy"><p class="eyebrow">TEACHER · POET · AUTHOR</p><h1>Rohan<br><em>Pratihast.</em></h1><p class="lead">Words, thoughts and a literary journey.</p><p class="intro">Welcome to my literary world — a place where emotions find words, stories find meaning, and ordinary moments become reflections.</p><p class="vision-line">“I believe words can make us feel deeply, think differently, and understand one another better.”</p><a class="button button-maroon" href="poems.html">Discover my writing <span>→</span></a></div>
 <div class="portrait-wrap"><img class="portrait" src="assets/WhatsApp Image 2026-11-23 at 10.42.42.png" alt="Portrait of Rohan Pratihast"><span class="portrait-caption">THE AUTHOR</span></div>
 </section>
+<section class="section daily-poetry" id="daily-poetry">
+  <div class="section-heading"><div><span class="section-kicker">A little pause for today</span><h2>Aaj ki kavita</h2></div><span class="daily-date" id="daily-date"></span></div>
+  <article class="daily-card">
+    <div class="daily-card-mark">“</div>
+    <div class="daily-card-copy"><span class="category" id="daily-category">नारी · जीवन</span><h3 class="hindi" id="daily-title">क्या खूब होगी वो स्त्री</h3><p class="hindi" id="daily-excerpt">जिसने अपना सब कुछ छोड़ तुझे चुना होगा...</p><div class="daily-actions"><a class="text-link" id="daily-link" href="poem-woman.html">Read today's poem ↗</a><button class="button button-outline" id="daily-share" type="button">Share card</button></div></div>
+  </article>
+</section>
 <section class="section favorite"><div class="section-heading"><div><span class="section-kicker">A poem close to my heart</span><h2>Featured poem</h2></div><a class="text-link" href="poems.html">Explore all poems →</a></div><article class="favorite-card"><div class="favorite-art"><span>शब्दों में<br>संवेदना</span></div><div class="favorite-text"><span class="category">नारी · जीवन</span><h3 class="hindi">क्या खूब होगी वो स्त्री</h3><p class="hindi poem-excerpt">क्या खूब होगी वो स्त्री,<br>जिसने अपना सब कुछ छोड़ तुझे चुना होगा।<br>अपने ख़्वाब छोड़,<br>तेरे संग नया ख़्वाब बुना होगा।</p><a class="text-link" href="poem-woman.html">Read the complete poem ↗</a></div></article></section>
 <section class="section category-section"><div class="section-heading"><div><span class="section-kicker">Browse by feeling</span><h2>Explore poems</h2></div><a class="text-link" href="poems.html">View all poems →</a></div><div class="category-grid"><a href="poems.html#love">प्रेम <small>Love</small></a><a href="poems.html#women">नारी <small>Women</small></a><a href="poems.html#life">जीवन <small>Life</small></a><a href="poems.html#patriotism">देशभक्ति <small>Patriotism</small></a><a href="poems.html#emotions">भावनाएँ <small>Emotions</small></a></div></section>
 <section class="section book-preview"><div class="book-cover"><span class="cover-title hindi">इश्क़ के<br>साये</span><span class="cover-author">ROHAN PRATIHAST</span></div><div><span class="section-kicker">A collection of feelings</span><h2>My book</h2><h3 class="hindi">इश्क़ के साये</h3><p class="hindi">प्रेम, विरह, उम्मीद और उन तमाम एहसासों का एक संग्रह, जिन्हें कभी-कभी शब्दों की ज़रूरत होती है।</p><a class="button button-maroon" href="books.html">Explore my books <span>→</span></a></div></section>
 <section class="vision-band" id="journal"><span class="section-kicker">Beyond the pages</span><h2>Thoughts worth feeling.<br>Words worth remembering.</h2><p>Thank you for being part of this journey.</p></section>
-</main><footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">✒</span><span><strong>Rohan Pratihast</strong><small>Read · Feel · Reflect</small></span></a><p>“Some feelings find their home in words.”</p><div class="footer-links"><a href="poems.html">Poems</a><a href="books.html">Books</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div><small>© <span id="year"></span> Rohan Pratihast. All rights reserved.</small></footer><script src="script.js"></script></body></html>
+</main><footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">✒</span><span><strong>Rohan Pratihast</strong><small>Read · Feel · Reflect</small></span></a><p>“Some feelings find their home in words.”</p><div class="footer-links"><a href="poems.html">Poems</a><a href="books.html">Books</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div><small>© <span id="year"></span> Rohan Pratihast. All rights reserved.</small></footer><script src="script.js"></script>
+<script src="features.js"></script></body></html>
