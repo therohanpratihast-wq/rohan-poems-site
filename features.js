@@ -210,6 +210,20 @@
     const detail=document.createElement("span");detail.textContent=other.category+" · Read poem ↗";
     link.append(name,detail);section.append(eyebrow,heading,link);
     article.parentElement.append(section);
+
+    // Reader comments live in a GitHub issue thread; no third-party script or user data collection on the site.
+    if(!article.parentElement.querySelector(".reader-comments")){
+      const comments=document.createElement("section");
+      comments.className="reader-comments";
+      const label=document.createElement("span");label.className="section-kicker";label.textContent="Readers’ corner";
+      const commentTitle=document.createElement("h2");commentTitle.textContent="Share your thoughts";
+      const note=document.createElement("p");note.textContent="इस कविता पर अपनी राय, पसंदीदा पंक्ति या सुझाव साझा करें। सम्मानजनक भाषा रखें और निजी जानकारी पोस्ट न करें।";
+      const actions=document.createElement("div");actions.className="reader-comment-actions";
+      const add=document.createElement("a");add.className="button button-maroon";add.href="https://github.com/therohanpratihast-wq/rohan-poems-site/issues/1";add.target="_blank";add.rel="noopener noreferrer";add.textContent="Write a comment ↗";
+      const view=document.createElement("a");view.className="reader-comments-link";view.href="https://github.com/therohanpratihast-wq/rohan-poems-site/issues/1";view.target="_blank";view.rel="noopener noreferrer";view.textContent="Read all reader comments";
+      actions.append(add,view);comments.append(label,commentTitle,note,actions);
+      article.parentElement.append(comments);
+    }
   });
 
   /* A small, opt-in synthesized rain-like ambience. No external audio or network request. */
