@@ -13,15 +13,94 @@
   const canvasCard=(poem)=>{
     const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
     const ctx=canvas.getContext("2d");if(!ctx)return;
-    ctx.fillStyle="#f7f0e6";ctx.fillRect(0,0,1080,1350);
-    ctx.strokeStyle="#a48755";ctx.lineWidth=3;ctx.strokeRect(55,55,970,1240);
-    ctx.fillStyle="#8a744b";ctx.font="28px sans-serif";ctx.fillText("ROHAN PRATIHAST  ·  POETRY",100,145);
-    ctx.fillStyle="#343632";ctx.font="bold 54px serif";wrapText(ctx,poem.title,100,270,880,76);
-    ctx.fillStyle="#64585a";ctx.font="36px serif";
-    const lines=poem.text.split("\n").slice(0,8);let y=480;
-    lines.forEach(line=>{if(line){wrapText(ctx,line,100,y,880,52);y+=64;}else{y+=26;}});
-    ctx.fillStyle="#8a744b";ctx.font="26px sans-serif";ctx.fillText("Read · Feel · Reflect",100,1210);
-    canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=poem.id+"-poetry-card.png";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);},"image/png");
+    const W=canvas.width,H=canvas.height;
+    // Layered illustrated midnight sky: generated locally, no remote images or requests.
+    const sky=ctx.createLinearGradient(0,0,W,H);
+    sky.addColorStop(0,"#080f20");sky.addColorStop(.52,"#172943");sky.addColorStop(1,"#513d3a");
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    const glow=ctx.createRadialGradient(790,350,20,790,350,620);
+    glow.addColorStop(0,"rgba(222,177,111,.32)");glow.addColorStop(1,"rgba(222,177,111,0)");
+    ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+    // Stars
+    let seed=poem.id==="woman"?29:73;
+    const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+    for(let i=0;i<105;i++){
+      const x=65+random()*950,y=65+random()*760,r=1+random()*2.1;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,235,197,"+(.25+random()*.6)+")";ctx.fill();
+    }
+    // Crescent moon
+    ctx.save();ctx.shadowColor="rgba(244,210,157,.55)";ctx.shadowBlur=35;
+    ctx.beginPath();ctx.arc(835,270,76,0,Math.PI*2);ctx.fillStyle="#f0d8ad";ctx.fill();
+    ctx.globalCompositeOperation="destination-out";
+    ctx.beginPath();ctx.arc(870,238,70,0,Math.PI*2);ctx.fill();ctx.restore();
+    // Distant layered mountain silhouettes
+    const mountain=(y,color,shift)=>{
+      ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,y+110);
+      for(let x=0;x<=W;x+=90)ctx.lineTo(x,y+Math.sin((x+shift)/115)*46+Math.cos((x+shift)/67)*22);
+      ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+    };
+    mountain(770,"#101c2a",0);mountain(845,"#0b1522",60);
+    const fade=ctx.createLinearGradient(0,650,0,1130);
+    fade.addColorStop(0,"rgba(7,14,27,0)");fade.addColorStop(.35,"rgba(7,14,27,.72)");fade.addColorStop(1,"rgba(7,14,27,.97)");
+    ctx.fillStyle=fade;ctx.fillRect(0,650,W,480);
+    // Elegant double frame and corner details
+    ctx.strokeStyle="rgba(224,190,137,.85)";ctx.lineWidth=2;ctx.strokeRect(42,42,W-84,H-84);
+    ctx.strokeStyle="rgba(224,190,137,.32)";ctx.lineWidth=1;ctx.strokeRect(56,56,W-112,H-112);
+    ctx.fillStyle="#e7c99a";ctx.textAlign="center";
+    ctx.font="600 22px 'DM Sans',sans-serif";ctx.letterSpacing="5px";
+    ctx.fillText("ROHAN PRATIHAST",W/2,130);
+    ctx.font="16px 'DM Sans',sans-serif";ctx.letterSpacing="4px";
+    ctx.fillStyle="rgba(239,220,188,.75)";ctx.fillText("POETRY  •  READ · FEEL · REFLECT",W/2,168);
+    // Title wraps safely into available space.
+    ctx.textAlign="center";ctx.fillStyle="#f5e6cc";ctx.letterSpacing="0px";
+    let titleSize=58;let titleLines=[];
+    const makeLines=(text,font,maxWidth)=>{
+      ctx.font=font;const result=[];let line="";
+      String(text).split(/\s+/).forEach(word=>{
+        const test=line?line+" "+word:word;
+        if(line&&ctx.measureText(test).width>maxWidth){result.push(line);line=word;}else line=test;
+      });if(line)result.push(line);return result;
+    };
+    do{titleLines=makeLines(poem.title,"600 "+titleSize+"px 'Noto Serif Devanagari',serif",820);if(titleLines.length>2)titleSize-=3;}while(titleLines.length>2&&titleSize>36);
+    ctx.font="600 "+titleSize+"px 'Noto Serif Devanagari',serif";
+    let titleY=300;titleLines.forEach(line=>{ctx.fillText(line,W/2,titleY);titleY+=titleSize*1.45;});
+    ctx.fillStyle="#dfbd87";ctx.font="18px 'DM Sans',sans-serif";ctx.letterSpacing="3px";
+    ctx.fillText(String(poem.category||"HINDI POETRY").toUpperCase(),W/2,titleY+12);
+    // Full poem, automatically wrapped and scaled to fit the available composition.
+    const raw=String(poem.text||"").split("\n");
+    let fontSize=34,blocks=[],lineHeight=48,totalHeight=0;
+    const build=()=>{
+      ctx.font=fontSize+"px 'Noto Serif Devanagari',serif";
+      blocks=[];totalHeight=0;
+      raw.forEach(paragraph=>{
+        if(!paragraph.trim()){totalHeight+=fontSize*.55;blocks.push({gap:true});return;}
+        const lines=makeLines(paragraph,""+fontSize+"px 'Noto Serif Devanagari',serif",850);
+        blocks.push({lines});totalHeight+=lines.length*lineHeight+fontSize*.48;
+      });
+    };
+    do{lineHeight=fontSize*1.58;build();if(totalHeight>670)fontSize-=2;}while(totalHeight>670&&fontSize>22);
+    let y=Math.max(titleY+100,520)+(Math.max(0,700-totalHeight)/2);
+    ctx.fillStyle="#fff8ed";ctx.font=fontSize+"px 'Noto Serif Devanagari',serif";
+    ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=5;
+    blocks.forEach(block=>{
+      if(block.gap){y+=fontSize*.55;return;}
+      block.lines.forEach(line=>{ctx.fillText(line,W/2,y);y+=lineHeight;});
+      y+=fontSize*.48;
+    });
+    ctx.shadowBlur=0;
+    ctx.fillStyle="rgba(231,201,154,.9)";ctx.fillRect(W/2-42,1182,84,2);
+    ctx.fillStyle="#e7c99a";ctx.font="19px 'DM Sans',sans-serif";ctx.letterSpacing="3px";
+    ctx.fillText("WORDS THAT STAY",W/2,1230);
+    ctx.fillStyle="rgba(245,230,204,.65)";ctx.font="15px 'DM Sans',sans-serif";ctx.letterSpacing="1px";
+    ctx.fillText("rohanpratihast.github.io/rohan-poems-site",W/2,1265);
+    canvas.toBlob(blob=>{
+      if(!blob)return;
+      const url=URL.createObjectURL(blob);const a=document.createElement("a");
+      a.href=url;a.download=poem.id+"-cinematic-poetry-card.png";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    },"image/png");
   };
   function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=String(text).split(/\s+/);let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;}else line=test;}if(line)ctx.fillText(line,x,y);}
   const renderSaved=()=>{
