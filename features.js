@@ -143,7 +143,7 @@
 })();
 
 
-/* Editorial features: quote, recommendations, timeline hooks, book reader and opt-in ambience. */
+/* Editorial features: quote of the day, recommendations and reader comments. */
 (() => {
   "use strict";
   const bookPoems = [
@@ -170,31 +170,6 @@
     if(link)link.href=quote.href;
     const date=document.getElementById("quote-of-day-date");
     if(date)date.textContent=new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long"}).format(now);
-  }
-
-  const bookRoot=document.getElementById("digital-book");
-  if(bookRoot){
-    let page=0;
-    const title=bookRoot.querySelector("[data-book-title]");
-    const category=bookRoot.querySelector("[data-book-category]");
-    const body=bookRoot.querySelector("[data-book-body]");
-    const count=bookRoot.querySelector("[data-book-count]");
-    const previous=bookRoot.querySelector("[data-book-prev]");
-    const next=bookRoot.querySelector("[data-book-next]");
-    const render=()=>{
-      const poem=bookPoems[page];
-      if(title)title.textContent=poem.title;
-      if(category)category.textContent=poem.category;
-      if(body){body.replaceChildren();poem.body.forEach(paragraph=>{const p=document.createElement("p");p.className="hindi";p.textContent=paragraph;body.append(p);});}
-      if(count)count.textContent=(page+1)+" / "+bookPoems.length;
-      if(previous)previous.disabled=page===0;
-      if(next)next.disabled=page===bookPoems.length-1;
-      const open=bookRoot.querySelector("[data-book-open]");
-      if(open)open.href=poem.href;
-    };
-    if(previous)previous.addEventListener("click",()=>{if(page>0){page--;render();}});
-    if(next)next.addEventListener("click",()=>{if(page<bookPoems.length-1){page++;render();}});
-    render();
   }
 
   document.querySelectorAll(".poem-reading").forEach(article=>{
@@ -226,38 +201,4 @@
     }
   });
 
-  /* A small, opt-in synthesized rain-like ambience. No external audio or network request. */
-  if(!document.getElementById("ambient-toggle")){
-    const control=document.createElement("button");
-    control.id="ambient-toggle";control.type="button";control.className="ambient-toggle";
-    control.setAttribute("aria-pressed","false");control.textContent="♫ Ambient sound: off";
-    control.setAttribute("aria-label","Toggle optional ambient reading sound");
-    document.body.append(control);
-    let audioContext=null,source=null,gain=null,filter=null;
-    const stop=async()=>{
-      if(source){try{source.stop();}catch(_){}source.disconnect();source=null;}
-      if(audioContext){try{await audioContext.close();}catch(_){}audioContext=null;}
-      control.textContent="♫ Ambient sound: off";control.setAttribute("aria-pressed","false");
-    };
-    control.addEventListener("click",async()=>{
-      if(audioContext){await stop();return;}
-      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-      if(!AudioContextClass){control.textContent="Audio unavailable";return;}
-      try{
-        audioContext=new AudioContextClass();
-        if(audioContext.state==="suspended")await audioContext.resume();
-        const buffer=audioContext.createBuffer(1,audioContext.sampleRate*2,audioContext.sampleRate);
-        const data=buffer.getChannelData(0);
-        let previous=0;
-        for(let i=0;i<data.length;i++){const white=Math.random()*2-1;previous=(previous+0.025*white)/1.025;data[i]=previous*3.5;}
-        source=audioContext.createBufferSource();source.buffer=buffer;source.loop=true;
-        filter=audioContext.createBiquadFilter();filter.type="lowpass";filter.frequency.value=520;
-        gain=audioContext.createGain();gain.gain.value=0.018;
-        source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);source.start();
-        control.textContent="♫ Ambient sound: on";control.setAttribute("aria-pressed","true");
-      }catch(_){await stop();control.textContent="Audio unavailable";}
-    });
-    document.addEventListener("visibilitychange",()=>{if(document.hidden&&audioContext)stop();});
-    window.addEventListener("pagehide",()=>{if(audioContext)stop();},{once:true});
-  }
 })();
