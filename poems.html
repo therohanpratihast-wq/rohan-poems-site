@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <title>Poems | Rohan Pratihast</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="features.css">
 </head>
 
 <body>
@@ -58,6 +59,14 @@
     </div>
 
     <p class="search-caption">अपने एहसासों से जुड़ी कविता खोजिए</p>
+    <div class="mood-finder" aria-label="Find poems by mood"><span class="mood-label">आज आपका मन कैसा है?</span><div class="mood-buttons">
+      <button type="button" class="mood-btn" data-mood="prem">❤️ प्रेम</button>
+      <button type="button" class="mood-btn" data-mood="bhavnaye">🌧️ भावुक</button>
+      <button type="button" class="mood-btn" data-mood="jeevan">🌱 उम्मीद</button>
+      <button type="button" class="mood-btn" data-mood="vichar">💭 सोच-विचार</button>
+      <button type="button" class="mood-btn" data-mood="all">सभी मूड</button>
+    </div></div>
+    <section class="saved-poems-panel" id="saved-poems-panel" aria-live="polite"><div class="saved-heading"><strong>मेरी पसंदीदा कविताएँ</strong><span id="saved-count">0 saved</span></div><div id="saved-poems-list" class="saved-poems-list"><p class="muted">किसी कविता पर ♥ दबाएँ, वह यहाँ दिखेगी।</p></div></section>
 
     <!-- Category filters -->
     <div class="category-filters">
@@ -210,6 +219,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="features.js"></script>
 
 </body>
 </html>
