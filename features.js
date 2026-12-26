@@ -135,18 +135,12 @@
     },"image/png");
   };
   function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=String(text).split(/\s+/);let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;}else line=test;}if(line)ctx.fillText(line,x,y);}
-  const renderSaved=()=>{
-    const list=document.getElementById("saved-poems-list"),count=document.getElementById("saved-count");if(!list)return;
-    const current=getSaved();if(count)count.textContent=current.length+" saved";list.replaceChildren();
-    if(!current.length){const p=document.createElement("p");p.className="muted";p.textContent="किसी कविता पर ♥ दबाएँ, वह यहाँ दिखेगी।";list.append(p);return;}
-    current.map(getPoem).filter(Boolean).forEach(poem=>{const a=document.createElement("a");a.href=poem.href;a.textContent=poem.title+" ↗";list.append(a);});
-  };
   document.querySelectorAll(".poem-list-card").forEach(card=>{
     const href=card.querySelector('a[href^="poem-"]')?.getAttribute("href");
     const poem=poems.find(p=>p.href===href);if(!poem)return;
     const actions=document.createElement("div");actions.className="poem-card-actions";
     const fav=document.createElement("button");fav.type="button";fav.className="mini-action favourite-toggle";fav.dataset.poem=poem.id;fav.setAttribute("aria-label","Save "+poem.title);fav.textContent=getSaved().includes(poem.id)?"♥ Saved":"♡ Save";
-    fav.addEventListener("click",()=>{const current=getSaved();const next=current.includes(poem.id)?current.filter(id=>id!==poem.id):[...current,poem.id];setSaved(next);fav.textContent=next.includes(poem.id)?"♥ Saved":"♡ Save";renderSaved();});
+    fav.addEventListener("click",()=>{const current=getSaved();if(current.includes(poem.id)){setSaved(current.filter(id=>id!==poem.id));fav.textContent="♡ Save";return;}setSaved([...current,poem.id]);window.location.href=poem.href;});
     const share=document.createElement("button");share.type="button";share.className="mini-action";share.textContent="Share card";share.addEventListener("click",()=>canvasCard(poem));
     actions.append(fav,share);card.append(actions);
   });
@@ -171,7 +165,6 @@
     const date=document.getElementById("daily-date");if(date)date.textContent=new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long"}).format(new Date());
     const share=document.getElementById("daily-share");if(share)share.addEventListener("click",()=>canvasCard(poem));
   }
-  renderSaved();
 })();
 
 
