@@ -5,44 +5,86 @@ const share=document.getElementById("share-poem");if(share)share.addEventListene
 const copy=document.getElementById("copy-poem");if(copy)copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(poemText);copy.textContent="Copied!";}catch(e){copy.textContent="Select and copy the poem";}});
 
 
-// Poems page: live search and category filters
-const searchInput=document.getElementById("poem-search");
-const clearSearch=document.getElementById("clear-search");
-const filterButtons=[...document.querySelectorAll(".filter-btn")];
-const poemSections=[...document.querySelectorAll(".poem-list-section")];
-const resultMessage=document.getElementById("search-results");
-const noPoems=document.getElementById("no-poems");
-if(searchInput&&poemSections.length){
-  let activeFilter="all";
-  const normalize=value=>String(value||"").toLocaleLowerCase("hi").normalize("NFC").replace(/[\\s\\p{P}\\p{S}]+/gu," ").trim();
-  const updatePoems=()=>{
-    const query=normalize(searchInput.value);
-    let visibleCount=0;
-    poemSections.forEach(section=>{
-      const cards=[...section.querySelectorAll(".poem-list-card")];
-      let sectionHasVisibleCard=false;
-      cards.forEach(card=>{
-        const categories=(card.dataset.category||"").split(/\\s+/);
-        const searchable=normalize((card.dataset.search||"")+" "+card.textContent);
-        const matchesCategory=activeFilter==="all"||categories.includes(activeFilter);
-        const matchesSearch=!query||searchable.includes(query);
-        const visible=matchesCategory&&matchesSearch;
-        card.hidden=!visible;
-        if(visible){sectionHasVisibleCard=true;visibleCount++;}
+// Poems page: robust Hindi + English live search and category filters
+const searchInput = document.getElementById("poem-search");
+const clearSearch = document.getElementById("clear-search");
+const filterButtons = [...document.querySelectorAll(".filter-btn")];
+const poemSections = [...document.querySelectorAll(".poem-list-section")];
+const resultMessage = document.getElementById("search-results");
+const noPoems = document.getElementById("no-poems");
+
+if (searchInput && poemSections.length) {
+  let activeFilter = "all";
+
+  // Normalize case, punctuation and spacing while preserving Devanagari characters.
+  const normalize = value => String(value || "")
+    .toLocaleLowerCase()
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+  const updatePoems = () => {
+    const query = normalize(searchInput.value);
+    const terms = query ? query.split(/\s+/u).filter(Boolean) : [];
+    let visibleCount = 0;
+
+    poemSections.forEach(section => {
+      const cards = [...section.querySelectorAll(".poem-list-card")];
+      let sectionHasVisibleCard = false;
+
+      cards.forEach(card => {
+        const categories = (card.dataset.category || "").split(/\s+/u);
+        const searchable = normalize([
+          card.dataset.search || "",
+          card.textContent || "",
+          card.querySelector("a[href]")?.getAttribute("href") || ""
+        ].join(" "));
+
+        // All entered words must be present; their order does not matter.
+        const matchesSearch = terms.length === 0 || terms.every(term => searchable.includes(term));
+        const matchesCategory = activeFilter === "all" || categories.includes(activeFilter);
+        const visible = matchesSearch && matchesCategory;
+
+        card.hidden = !visible;
+        if (visible) {
+          sectionHasVisibleCard = true;
+          visibleCount++;
+        }
       });
-      section.hidden=!sectionHasVisibleCard;
+
+      section.hidden = !sectionHasVisibleCard;
     });
-    if(noPoems)noPoems.hidden=visibleCount!==0;
-    if(resultMessage)resultMessage.textContent=query||activeFilter!=="all"?(visibleCount+" कविता मिलीं"):"";
-    if(clearSearch)clearSearch.hidden=!searchInput.value;
+
+    if (noPoems) noPoems.hidden = visibleCount !== 0;
+    if (resultMessage) {
+      resultMessage.textContent = query || activeFilter !== "all"
+        ? visibleCount + " कविता मिलीं"
+        : "";
+    }
+    if (clearSearch) clearSearch.hidden = !searchInput.value;
   };
-  searchInput.addEventListener("input",updatePoems);
-  if(clearSearch)clearSearch.addEventListener("click",()=>{searchInput.value="";searchInput.focus();updatePoems();});
-  filterButtons.forEach(button=>button.addEventListener("click",()=>{
-    activeFilter=button.dataset.filter||"all";
-    filterButtons.forEach(item=>{const selected=item===button;item.classList.toggle("active",selected);item.setAttribute("aria-pressed",String(selected));});
+
+  searchInput.addEventListener("input", updatePoems);
+  if (clearSearch) {
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      updatePoems();
+    });
+  }
+
+  filterButtons.forEach(button => button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter || "all";
+    filterButtons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
     updatePoems();
   }));
-  filterButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.classList.contains("active"))));
+
+  filterButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+  });
   updatePoems();
 }
