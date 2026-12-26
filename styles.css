@@ -49,3 +49,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #B49A69;outline-offset:3p
 .daily-card{padding:26px;gap:20px}
 .section-heading{margin-bottom:18px}
 @media(max-width:650px){.section{padding-top:36px;padding-bottom:36px}.daily-card{padding:19px;gap:2px}}
+
+/* Compact line spacing for poems authored with one paragraph per line */
+.poem-body.compact-lines p{margin:0}
+.poem-body.compact-lines p.stanza-gap{height:1em}
