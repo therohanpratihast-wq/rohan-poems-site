@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://therohanpratihast-wq.github.io/rohan-poems-site/sitemap.xml
