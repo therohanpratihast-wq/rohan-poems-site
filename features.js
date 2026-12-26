@@ -151,27 +151,6 @@
     {title:"नास्तिक मैं",category:"विचार · जीवन",href:"poem-nastik.html",body:["नास्तिक मैं, खुदा की बातें करता हूं,\nतितलियाँ जीतने को, फूलों की बातें करता हूं,","जब अपनी मनवानी हो, आँखों में पानी रखता हूं,\nजब तक ध्येय पूरा न हो, वफ़ा की बातें करता हूं,","मतलबी दुनिया है, मैं भी मतलब से चलता हूं,\nयारों की महफ़िल में भी खंजर रखता हूं,","नास्तिक मैं, खुदा की बातें करता हूं।।"]}
   ];
 
-  const quotes = [
-    {text:"वो देवी है—वो केवल नारी नहीं, सच कहें तो जीवन है।",source:"क्या खूब होगी वो स्त्री",href:"poem-woman.html"},
-    {text:"नास्तिक मैं, खुदा की बातें करता हूं।",source:"नास्तिक मैं",href:"poem-nastik.html"},
-    {text:"तितलियाँ जीतने को, फूलों की बातें करता हूं।",source:"नास्तिक मैं",href:"poem-nastik.html"},
-    {text:"अपने ख़्वाब छोड़, तेरे संग नया ख़्वाब बुना होगा।",source:"क्या खूब होगी वो स्त्री",href:"poem-woman.html"}
-  ];
-  const quoteText=document.getElementById("quote-of-day-text");
-  if(quoteText){
-    const now=new Date();
-    const start=new Date(now.getFullYear(),0,0);
-    const day=Math.floor((now-start)/86400000);
-    const quote=quotes[day%quotes.length];
-    quoteText.textContent="“"+quote.text+"”";
-    const source=document.getElementById("quote-of-day-source");
-    if(source)source.textContent="— "+quote.source;
-    const link=document.getElementById("quote-of-day-link");
-    if(link)link.href=quote.href;
-    const date=document.getElementById("quote-of-day-date");
-    if(date)date.textContent=new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long"}).format(now);
-  }
-
   document.querySelectorAll(".poem-reading").forEach(article=>{
     const current=article.querySelector("h1")?.textContent?.trim();
     const other=bookPoems.find(poem=>poem.title!==current);
