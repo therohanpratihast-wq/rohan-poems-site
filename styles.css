@@ -42,3 +42,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #B49A69;outline-offset:3p
  .nav a{display:block;padding:12px 0;border-bottom:1px solid #eadfd4;font-size:15px}
  .nav a:last-child{border-bottom:0}
 }
+
+
+/* Tighter homepage rhythm */
+.section{padding-top:48px;padding-bottom:48px}
+.daily-card{padding:26px;gap:20px}
+.section-heading{margin-bottom:18px}
+@media(max-width:650px){.section{padding-top:36px;padding-bottom:36px}.daily-card{padding:19px;gap:2px}}
